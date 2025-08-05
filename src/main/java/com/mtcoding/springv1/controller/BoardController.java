@@ -81,7 +81,7 @@ public class BoardController {
     @PostMapping("/board/save")
     public String save(BoardSaveRequestDto dto,HttpServletRequest request){
 //        System.out.println(dto.toString() + " is saved");
-        int result = boardService.save(dto);
+        int result = boardService.save(dto.getTitle(),dto.getContent());
         if(result != 1){
             request.setAttribute("msg", "save fail");
         }else{
@@ -94,7 +94,7 @@ public class BoardController {
     @PostMapping("/board/{id}/update")
     public String update(@PathVariable("id") int id, BoardSaveRequestDto dto,HttpServletRequest request){
 //        System.out.println(dto.toString() + " is updated");
-        int result = boardService.updateById(id, dto);
+        int result = boardService.updateById(id, dto.getTitle(),dto.getContent());
         if(result != 1){
             request.setAttribute("msg", "update fail");
         }else {

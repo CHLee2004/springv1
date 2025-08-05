@@ -34,14 +34,14 @@ public class BoardService {
         return mappingToDetailDto(board);
     }
     @Transactional
-    public int save(BoardSaveRequestDto dto) {
-        return boardRepository.save(dto.getTitle(),dto.getContent());
+    public int save( String title, String content) {
+        return boardRepository.save(title,content);
     }
 
     @Transactional
-    public int updateById(int id, BoardSaveRequestDto dto) {
+    public int updateById(int id, String title, String content) {
         if (isExistById(id)) {
-            return boardRepository.updateById(id,dto.getTitle(),dto.getContent());
+            return boardRepository.updateById(id,title,content);
         }
         return -1;
     }

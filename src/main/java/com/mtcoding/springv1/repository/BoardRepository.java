@@ -37,22 +37,8 @@ public class BoardRepository {
         query.setParameter(1, id);
         return query.executeUpdate();
     }
+
     public Board findById(int id) {
-        Query query = em.createNativeQuery("select id,title,content from board_tb where id = ?");
-        query.setParameter(1, id);
-        try{
-            Object[] obs = (Object[]) query.getSingleResult();
-            int v1 = (int)obs[0];
-            String v2 = (String) obs[1];
-            String v3 = (String) obs[2];
-//        System.out.println("id : " + v1 + "\ntitle : " + v2 + "\ncontent : " + v3);
-            //Entity Object Mapping
-            return new Board(v1,v2,v3);
-        }catch (RuntimeException e){
-            return null;
-        }
-    }
-    public Board findByIdV2(int id) {
 
         Query query = em.createNativeQuery("select id,title,content from board_tb where id = ?", Board.class);
         query.setParameter(1, id);
@@ -64,23 +50,6 @@ public class BoardRepository {
     }
 
     public List<Board> findAll() {
-        Query query = em.createNativeQuery("select id,title,content from board_tb order by id");
-        try{
-            List<Object[]> obsList = query.getResultList();
-            List<Board> boardList = new ArrayList<>();
-            for(Object[] obs: obsList){
-                int v1 = (int)obs[0];
-                String v2 = (String) obs[1];
-                String v3 = (String) obs[2];
-                boardList.add(new Board(v1,v2,v3));
-            }
-            return boardList;
-        }catch (RuntimeException e){
-            return null;
-        }
-    }
-
-    public List<Board> findAllV2() {
         Query query = em.createNativeQuery("select id,title,content from board_tb order by id", Board.class);
         try{
             return (List<Board>) query.getResultList();
